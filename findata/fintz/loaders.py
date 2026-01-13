@@ -39,12 +39,12 @@ class FintzData:
         #  Define file paths
         DATA_DIR = Path(__file__).parent.parent.parent
 
-        self.root_path = (
+        self.root_path = Path(
             DATA_DIR / "data" / "fintz" if download_path is None else download_path
         )
 
-        self.raw_path = Path(self.root_path) / "raw"
-        self.processed_path = Path(self.root_path) / "processed"
+        self.raw_path = self.root_path / "raw"
+        self.processed_path = self.root_path / "processed"
 
         self.logger = logging.getLogger(self.__class__.__name__)
         self.verbose = verbose
